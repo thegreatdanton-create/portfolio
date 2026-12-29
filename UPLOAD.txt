@@ -1,0 +1,76 @@
+PORTFOLIO UPDATE — full-screen sections, blurred video backgrounds, new typeface
+================================================================================
+
+9 files. 3 of them are edits to files you already have. 6 are new.
+
+WHERE EACH FILE GOES IN THE REPO (thegreatdanton-create/portfolio)
+------------------------------------------------------------------
+Repo root:
+    index.html
+    styles.css
+    player.js
+
+Into the videos/ folder:
+    videos/bg-hero.mp4
+    videos/bg-s1.mp4
+    videos/bg-s2.mp4
+    videos/bg-s3.mp4
+    videos/bg-s4.mp4
+
+Into the assets/ folder:
+    assets/oswald-var.woff2
+
+Nothing else changes. No existing video or poster is touched.
+
+
+HOW TO UPLOAD (GitHub web)
+--------------------------
+1. Open https://github.com/thegreatdanton-create/portfolio
+2. Add file -> Upload files
+3. Drag index.html, styles.css and player.js in. Commit.
+4. Open the videos folder -> Add file -> Upload files -> drag the 5 bg-*.mp4
+   in. Commit. (This adds them; your existing videos stay.)
+5. Open the assets folder -> Add file -> Upload files -> drag
+   oswald-var.woff2 in. Commit.
+6. Wait a minute, open the site in a new tab.
+
+Order does not matter, but if you upload the new index.html before the
+bg-*.mp4 files, the backdrop will be missing for a minute until they land.
+Nothing breaks - it just shows the plain dark background.
+
+
+WHAT CHANGED
+------------
+1. Each category is now one full screen. Scroll and each section takes the
+   whole window, one after another. The next section eases into place.
+
+2. The thumbnails rise from the bottom of the screen into their position when
+   a section comes into view, one after another, with a slow ease.
+
+3. The flat black behind the text and thumbnails is gone. Each section now
+   plays a blurred montage of that section's own videos, full screen, at 70%
+   opacity. The montage is pre-rendered and pre-blurred, so each section
+   loads one small file (175 KB to 450 KB) instead of decoding several videos
+   at once. Total for all five: 1.3 MB.
+
+4. The typeface is Oswald, a condensed bold uppercase sans, self-hosted
+   (assets/oswald-var.woff2, 21 KB). No Google Fonts call, no external
+   dependency. Headings and project names are uppercase and tight.
+
+5. The hero is a full screen of its own: your name in the new type over a
+   blurred montage of all eleven clips.
+
+6. "Colour and long-form" is now a single row of four instead of two rows of
+   two, so it fits one screen.
+
+7. The SECC logo card shows its poster whole instead of cropping it.
+
+
+IF YOU WANT TO CHANGE SOMETHING
+-------------------------------
+- Backdrop brightness: in styles.css, .pf-bg { opacity: .7 } is the 70% you
+  asked for. The dark scrim over it is .pf-bg-scrim.
+- Card size: --shot-max at the top of styles.css (42svh). Bigger number,
+  bigger thumbnails, and the sections may then run past one screen.
+- Rise speed: the .pf-card transition in styles.css, .92s.
+- Which clip is in a montage: the mp4s are baked, so that needs a re-render.

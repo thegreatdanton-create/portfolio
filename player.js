@@ -1,5 +1,60 @@
-/* Project player: opens each project inside the page instead of leaving the site. */
+/* Site behaviour: full-screen sections with a blurred video backdrop, and the
+   project player that opens each video inside the page instead of leaving it. */
 (function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.pf-screen'));
+  var closing = document.querySelector('.file-closing');
+
+  /* ---------- background montage + entrance ---------- */
+  function bgOf(screen) { return screen.querySelector('.pf-bg'); }
+
+  function playBg(screen) {
+    var v = bgOf(screen);
+    if (!v) return;
+    if (!v.getAttribute('src')) {
+      var src = screen.getAttribute('data-bg');
+      if (!src) return;
+      v.setAttribute('src', src); /* loaded only when the section first shows */
+    }
+    if (reduce) {
+      /* No motion: load the clip and hold it on its first frame as a still. */
+      if (v.getAttribute('preload') !== 'auto') { v.setAttribute('preload', 'auto'); v.load(); }
+      v.pause();
+      return;
+    }
+    var p = v.play();
+    if (p && typeof p.catch === 'function') { p.catch(function () { /* autoplay refused: still a still frame */ }); }
+  }
+
+  function pauseBg(screen) {
+    var v = bgOf(screen);
+    if (v && v.getAttribute('src')) { v.pause(); }
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          playBg(en.target);
+        } else {
+          pauseBg(en.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    screens.forEach(function (s) { io.observe(s); });
+    if (closing) {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); } });
+      }, { threshold: 0.4 });
+      io2.observe(closing);
+    }
+  } else {
+    screens.forEach(function (s) { s.classList.add('is-in'); });
+    if (closing) { closing.classList.add('is-in'); }
+  }
+
+  /* ---------- player ---------- */
   var modal = document.getElementById('pf-modal');
   if (!modal) return;
   var video = document.getElementById('pf-video');
@@ -12,8 +67,14 @@
   var closeTimer = null;
   var FADE = 280;
 
+  function pauseAllBg() { screens.forEach(pauseBg); }
+  function resumeVisibleBg() {
+    screens.forEach(function (s) { if (s.classList.contains('is-in')) { playBg(s); } });
+  }
+
   function open(card) {
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    pauseAllBg(); /* no backdrop decoding behind a playing project */
     lastFocus = card;
     titleEl.textContent = card.getAttribute('data-title') || '';
     subEl.textContent = card.getAttribute('data-sub') || '';
@@ -68,6 +129,7 @@
       still.hidden = true;
       still.removeAttribute('src');
       if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+      resumeVisibleBg();
       closeTimer = null;
     }, FADE - 40);
   }

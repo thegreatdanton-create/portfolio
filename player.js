@@ -137,6 +137,11 @@
   cards.forEach(function (card) {
     card.addEventListener('click', function (ev) {
       ev.preventDefault();
+      var href = card.getAttribute('data-href');
+      if (href && !card.getAttribute('data-video') && !card.getAttribute('data-still')) {
+        window.open(href, '_blank', 'noopener'); /* project lives on Behance, not in the repo */
+        return;
+      }
       open(card);
     });
   });

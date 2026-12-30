@@ -1,76 +1,83 @@
-PORTFOLIO UPDATE — full-screen sections, blurred video backgrounds, new typeface
-================================================================================
+PORTFOLIO v3 — "2026 in Focus", 8 new projects, centred text, no section backgrounds
+=====================================================================================
 
-9 files. 3 of them are edits to files you already have. 6 are new.
+13 files. 3 edits, 10 new.
 
-WHERE EACH FILE GOES IN THE REPO (thegreatdanton-create/portfolio)
-------------------------------------------------------------------
+WHERE EACH FILE GOES (repo thegreatdanton-create/portfolio)
+-----------------------------------------------------------
 Repo root:
     index.html
     styles.css
     player.js
 
-Into the videos/ folder:
+Into videos/:
     videos/bg-hero.mp4
-    videos/bg-s1.mp4
-    videos/bg-s2.mp4
-    videos/bg-s3.mp4
-    videos/bg-s4.mp4
 
-Into the assets/ folder:
+Into assets/:
     assets/oswald-var.woff2
+    assets/beh-opkley.png
+    assets/beh-tasfifa.jpg
+    assets/beh-uosac.png
+    assets/beh-health.png
+    assets/beh-verdict.jpg
+    assets/beh-matterix.png
+    assets/beh-impact.png
+    assets/beh-tuba.png
 
-Nothing else changes. No existing video or poster is touched.
+IF YOU HAVE NOT UPLOADED THE PREVIOUS PACK YET
+You only need this folder. Do not upload bg-s1.mp4, bg-s2.mp4, bg-s3.mp4,
+bg-s4.mp4 from the older pack - nothing uses them any more.
+If you did already upload them, delete those four files from videos/ in the
+repo (open the file, Delete file, Commit). They are dead weight, about 870 KB.
 
 
-HOW TO UPLOAD (GitHub web)
---------------------------
-1. Open https://github.com/thegreatdanton-create/portfolio
-2. Add file -> Upload files
-3. Drag index.html, styles.css and player.js in. Commit.
-4. Open the videos folder -> Add file -> Upload files -> drag the 5 bg-*.mp4
-   in. Commit. (This adds them; your existing videos stay.)
-5. Open the assets folder -> Add file -> Upload files -> drag
-   oswald-var.woff2 in. Commit.
-6. Wait a minute, open the site in a new tab.
-
-Order does not matter, but if you upload the new index.html before the
-bg-*.mp4 files, the backdrop will be missing for a minute until they land.
-Nothing breaks - it just shows the plain dark background.
+HOW TO UPLOAD
+-------------
+1. https://github.com/thegreatdanton-create/portfolio  ->  Add file -> Upload files
+2. Drag index.html, styles.css, player.js in. Commit.
+3. Open videos/ -> Add file -> Upload files -> bg-hero.mp4. Commit.
+4. Open assets/ -> Add file -> Upload files -> drag the 9 files in. Commit.
+5. Wait a minute, open the site in a new tab.
 
 
 WHAT CHANGED
 ------------
-1. Each category is now one full screen. Scroll and each section takes the
-   whole window, one after another. The next section eases into place.
+1. Scrolling snaps to the next page. One scroll gesture lands on the next
+   full screen instead of drifting. (Phones keep a softer snap so a screen
+   taller than the phone can still be read.)
 
-2. The thumbnails rise from the bottom of the screen into their position when
-   a section comes into view, one after another, with a slow ease.
+2. The blurred video background is gone from every section. It stays on the
+   first page only, behind "2026 in Focus".
 
-3. The flat black behind the text and thumbnails is gone. Each section now
-   plays a blurred montage of that section's own videos, full screen, at 70%
-   opacity. The montage is pre-rendered and pre-blurred, so each section
-   loads one small file (175 KB to 450 KB) instead of decoding several videos
-   at once. Total for all five: 1.3 MB.
+3. The first page is now "2026 in Focus": your name and role in a small line
+   above, the title, one line of intro, then three featured projects -
+   KSA Ministry of Sport, UOSAC launch, Year in Review Health Holding.
 
-4. The typeface is Oswald, a condensed bold uppercase sans, self-hosted
-   (assets/oswald-var.woff2, 21 KB). No Google Fonts call, no external
-   dependency. Headings and project names are uppercase and tight.
+4. Eight new projects added: Opkley, Tasfifa Cafe, UOSAC, Health Holding,
+   Verdict Law Firm, Matterix, Impact VFX, Tuba Designs. Covers pulled from
+   your Behance galleries. Each opens its Behance page in a new tab, because
+   the video itself is not in the repo yet.
 
-5. The hero is a full screen of its own: your name in the new type over a
-   blurred montage of all eleven clips.
+5. All text is centred - title, headings, intros, and the text under each
+   thumbnail.
 
-6. "Colour and long-form" is now a single row of four instead of two rows of
-   two, so it fits one screen.
+6. The sections are regrouped so every screen still fits one window:
+   01 3D and product (2) - 02 Reels and short-form (3) - 03 Motion and
+   identity (6) - 04 Film, colour and VFX (6). 20 projects in total.
+   No row mixes a portrait cover with a landscape one any more, so every
+   caption in a row sits on the same line. When a row is short, the cards
+   centre under the row above instead of hanging to the left.
 
-7. The SECC logo card shows its poster whole instead of cropping it.
+7. KSA Ministry of Sport is featured on the first page but still opens the
+   grading stills, because the film is not in the repo yet. See below.
 
 
-IF YOU WANT TO CHANGE SOMETHING
--------------------------------
-- Backdrop brightness: in styles.css, .pf-bg { opacity: .7 } is the 70% you
-  asked for. The dark scrim over it is .pf-bg-scrim.
-- Card size: --shot-max at the top of styles.css (42svh). Bigger number,
-  bigger thumbnails, and the sections may then run past one screen.
-- Rise speed: the .pf-card transition in styles.css, .92s.
-- Which clip is in a montage: the mp4s are baked, so that needs a re-render.
+STILL OPEN
+----------
+- KSA Ministry of Sport video: your Drive has five 4K cuts of it and I cannot
+  tell which one you want published. They are 300-380 MB each, far over what
+  GitHub accepts, so whichever you pick has to be transcoded to a web file
+  first. Send the one you want (or say the name) and I will cut it.
+- The eight new projects play on Behance, not on the page, for the same
+  reason. The repo has three of them in Drive already (Opkley 77 MB,
+  Matterix 13 MB, Verdict 20 MB). Say the word and I will bring those in.

@@ -249,6 +249,48 @@ a{color:inherit}
   .file-title{font-size:clamp(38px,5.6vw,76px)}
 }
 
+/* ---------- phones: one screen per section, cards swipe sideways ---------- */
+@media (max-width:760px){
+  .pf-screen{padding:44px 18px 40px}
+  .pf-inner{gap:16px}
+  .file-title{font-size:clamp(40px,13vw,58px);line-height:.98}
+  .file-intro,.pf-lead{font-size:15px;line-height:1.5}
+  .file-group-heading{font-size:clamp(28px,8.4vw,38px)}
+  .file-group-label,.file-fact{font-size:10px;letter-spacing:.14em}
+  .pf-grid,.pf-grid-feature{
+    display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;
+    gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:0 -18px;padding:2px 46px 10px 18px;scrollbar-width:none;
+    scroll-padding-inline:18px 46px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),rgba(0,0,0,0) calc(100% - 28px),rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),rgba(0,0,0,0) calc(100% - 28px),rgba(0,0,0,0) 100%);
+  }
+  .pf-grid.pf-grid-featured{margin:0 -18px;max-width:none}
+  .pf-grid::-webkit-scrollbar{display:none}
+  .pf-grid > .pf-card,.pf-grid-feature > .pf-card{
+    flex:0 0 calc(100% - 12px);width:auto;max-width:none;scroll-snap-align:start;
+  }
+  .pf-grid > .pf-card .pf-line,.pf-grid > .pf-card .pf-name,
+  .pf-grid > .pf-card .pf-detail,.pf-grid > .pf-card .pf-note,
+  .pf-grid-feature > .pf-card .pf-line,.pf-grid-feature > .pf-card .pf-name,
+  .pf-grid-feature > .pf-card .pf-detail,.pf-grid-feature > .pf-card .pf-note{
+    max-width:calc(100% - 36px);margin-left:auto;margin-right:auto;
+  }
+  .pf-name{font-size:14px;line-height:1.2}
+  .pf-detail{font-size:12.5px;line-height:1.4}
+  .pf-grid > .pf-card .pf-name,.pf-grid > .pf-card .pf-detail,
+  .pf-grid-feature > .pf-card .pf-name,.pf-grid-feature > .pf-card .pf-detail{
+    text-wrap:balance;
+  }
+  .pf-line{margin-top:7px;line-height:18px;font-size:10px}
+  .pf-scroll{bottom:14px}
+  .pf-scroll span{height:30px}
+}
+@media (max-width:520px){
+  .pf-grid > .pf-card,.pf-grid-feature > .pf-card{flex-basis:calc(100% - 12px)}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-snap-type:none}
   .pf-scroll span{animation:none;opacity:.5}
